@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Welcome to KOBIL SHIFT</title>
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.3/dist/dotlottie-wc.js" type="module"></script>
+    <style>
+        :root {
+            --primary-color: #2A38FF;
+            --bg-color: #000000;
+            --text-color: #FFFFFF;
+            --secondary-text: #A0A0A0;
+            --button-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 24px 50px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Settings Icon Button */
+        .settings-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background-color: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 100;
+            padding: 0;
+        }
+
+        .settings-btn:active {
+            background-color: rgba(42, 56, 255, 0.2);
+            border-color: var(--primary-color);
+            transform: scale(0.95);
+        }
+
+        .settings-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+        }
+
+        /* SVG Gear Icon */
+        .settings-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--text-color);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            margin-top: 10px;
+        }
+
+        .logo {
+            max-width: 140px;
+            height: auto;
+            filter: drop-shadow(0 4px 12px rgba(42, 56, 255, 0.3));
+        }
+
+        .animation-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            min-height: 250px;
+        }
+
+        dotlottie-wc {
+            width: 280px;
+            height: 280px;
+        }
+
+        .content {
+            margin-bottom: 20px;
+        }
+
+        .content h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        .content p {
+            font-size: 1.05rem;
+            color: var(--secondary-text);
+            line-height: 1.5;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .actions {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--button-radius);
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.1s;
+            border: none;
+            outline: none;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 16px rgba(42, 56, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .footer {
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+            line-height: 1.6;
+            margin-top: 14px;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        @media (max-height: 750px) {
+            body {
+                padding: 30px 24px 40px;
+            }
+
+            .logo {
+                max-width: 120px;
+            }
+
+            .animation-container {
+                min-height: 200px;
+            }
+
+            dotlottie-wc {
+                width: 240px;
+                height: 240px;
+            }
+
+            .content h1 {
+                font-size: 2rem;
+            }
+
+            .content p {
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 14px;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-height: 600px) {
+            body {
+                padding: 20px 24px 30px;
+            }
+
+            .logo {
+                max-width: 100px;
+            }
+
+            .animation-container {
+                min-height: 150px;
+            }
+
+            dotlottie-wc {
+                width: 200px;
+                height: 200px;
+            }
+
+            .content h1 {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+
+            .content p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Settings Icon Button -->
+    <button class="settings-btn" onclick="callFlutter('showInfoScreen')" title="App Info">
+        <div class="settings-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <!-- Gear/Settings Icon -->
+                <circle cx="12" cy="12" r="2.5"/>
+                <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24M19.78 4.22l-4.24 4.24m-5.08 5.08l-4.24 4.24M19.78 19.78l-4.24-4.24m-5.08-5.08l-4.24-4.24"/>
+            </svg>
+        </div>
+    </button>
+
+    <div class="container">
+        <div class="logo-container">
+            <img src="logo.png" alt="KOBIL SHIFT Logo" class="logo">
+        </div>
+
+        <div class="animation-container">
+            <dotlottie-wc src="https://lottie.host/c08dab0e-37ce-4339-a1ac-d7997142abdd/Wq3FAW9Yop.lottie" autoplay loop></dotlottie-wc>
+        </div>
+
+        <div class="content">
+            <h1>Welcome</h1>
+            <p>Experience the next generation of secure digital identity.</p>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="callFlutter('agreeAndSignUp')">Agree & Sign Up</button>
+            <button class="btn btn-secondary" onclick="callFlutter('login')">Login with Email</button>
+            
+            <div class="footer">
+                By continuing, you agree to our <br>
+                <a href="javascript:void(0)" onclick="callFlutter('showTermsOfService')">Terms of Service</a> and 
+                <a href="javascript:void(0)" onclick="callFlutter('showPrivacyPolicy')">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function callFlutter(handlerName) {
+            if (window.flutter_inappwebview && typeof window.flutter_inappwebview.callHandler === 'function') {
+                window.flutter_inappwebview.callHandler(handlerName);
+            } else {
+                console.log("Flutter handler triggered: " + handlerName);
+                alert("Flutter Action: " + handlerName + "\n(This works inside the app!)");
+            }
+        }
+    </script>
+</body>
+</html>
